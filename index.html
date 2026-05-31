@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>StarX Store – Promo Produk Digital</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #03101a 0%, #072236 100%);
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #edf4ff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      position: relative;
+    }
+
+    /* ========== BACKGROUND AESTHETIC (TIDAK MENGUBAH WARNA) ========== */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(45, 212, 191, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(45, 212, 191, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 40%, rgba(0, 180, 255, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Efek glow dinamis */
+    @keyframes subtlePulse {
+      0% { opacity: 0.3; }
+      100% { opacity: 0.6; }
+    }
+
+    .glow-orb {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(45,212,191,0.15) 0%, rgba(0,0,0,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: subtlePulse 6s infinite alternate;
+    }
+
+    .glow-orb-1 {
+      top: -100px;
+      right: -100px;
+    }
+    .glow-orb-2 {
+      bottom: -100px;
+      left: -100px;
+      animation-delay: -3s;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0 16px;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-bottom: 1px solid rgba(0, 180, 255, 0.2);
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #2dd4bf, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+    .nav-links a {
+      color: #b9d0f0;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: #2dd4bf;
+    }
+    .btn-contact {
+      background: transparent;
+      border: 1.5px solid #2dd4bf;
+      color: #2dd4bf;
+      padding: 8px 20px;
+      border-radius: 40px;
+      transition: 0.2s;
+    }
+    .btn-contact:hover {
+      background: #2dd4bf20;
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 60px 0 40px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      background: linear-gradient(120deg, #caf0f8, #48cae4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #b8d0f0;
+    }
+
+    /* Section produk */
+    .section-title {
+      font-size: 2.2rem;
+      margin: 60px 0 30px;
+      text-align: center;
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+    .section-title span {
+      background: linear-gradient(95deg, #2dd4bf, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+
+    .product-card {
+      background: rgba(6, 22, 38, 0.65);
+      backdrop-filter: blur(8px);
+      border-radius: 32px;
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      padding: 28px 20px;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: #2dd4bf;
+      box-shadow: 0 20px 30px -12px rgba(0,180,255,0.3);
+    }
+    .product-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-left: 4px solid #2dd4bf;
+      padding-left: 16px;
+    }
+    .price-list {
+      list-style: none;
+      margin: 20px 0;
+    }
+    .price-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(45,212,191,0.2);
+      font-weight: 500;
+    }
+    .price-list .price {
+      color: #facc15;
+      font-weight: 700;
+    }
+    .benefit-list {
+      margin: 20px 0;
+      padding-left: 20px;
+    }
+    .benefit-list li {
+      margin: 6px 0;
+      font-size: 0.9rem;
+    }
+    .btn-buy {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(95deg, #0f5b7a, #0e7490);
+      color: white;
+      font-weight: bold;
+      padding: 12px 24px;
+      border-radius: 40px;
+      text-decoration: none;
+      margin-top: 16px;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      justify-content: center;
+    }
+    .btn-buy:hover {
+      background: #0c8599;
+      transform: scale(1.02);
+      box-shadow: 0 6px 14px rgba(0,180,255,0.4);
+    }
+
+    /* ========== PRE-ORDER SECTION (EKSKLUSIF) ========== */
+    .preorder-section {
+      background: rgba(10, 30, 45, 0.45);
+      backdrop-filter: blur(12px);
+      border-radius: 48px;
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      padding: 40px 32px;
+      margin: 40px 0 50px;
+      transition: 0.3s;
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.4);
+    }
+    .preorder-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .preorder-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(120deg, #ffffff, #2dd4bf);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .preorder-header p {
+      color: #a0c0e0;
+      margin-top: 8px;
+    }
+    .preorder-form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .form-group {
+      flex: 1;
+      min-width: 200px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #caf0f8;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(0, 20, 30, 0.7);
+      border: 1px solid rgba(45, 212, 191, 0.5);
+      border-radius: 24px;
+      color: white;
+      font-size: 1rem;
+      transition: 0.2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: #2dd4bf;
+      box-shadow: 0 0 0 3px rgba(45,212,191,0.2);
+    }
+    .form-group textarea {
+      resize: vertical;
+    }
+    .btn-preorder {
+      background: linear-gradient(95deg, #0f766e, #14b8a6);
+      border: none;
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: auto;
+      margin-top: 8px;
+    }
+    .btn-preorder:hover {
+      transform: scale(1.02);
+      background: #0f766e;
+      box-shadow: 0 6px 14px rgba(15,118,110,0.4);
+    }
+
+    /* Kontak */
+    .contact-bar {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: 40px 0 30px;
+      flex-wrap: wrap;
+    }
+    .contact-btn {
+      background: rgba(0, 180, 255, 0.1);
+      padding: 12px 32px;
+      border-radius: 60px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      border: 1px solid #2dd4bf;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .contact-btn:hover {
+      background: #2dd4bf20;
+      transform: translateY(-2px);
+    }
+    footer {
+      text-align: center;
+      padding: 28px 0;
+      border-top: 1px solid rgba(45,212,191,0.2);
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: #7d9fcf;
+    }
+
+    @media (max-width: 680px) {
+      .navbar {
+        flex-direction: column;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .product-title {
+        font-size: 1.4rem;
+      }
+      .container {
+        padding: 0 16px;
+      }
+      .preorder-section {
+        padding: 24px 20px;
+      }
+      .preorder-header h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background orbs aesthetic -->
+<div class="glow-orb glow-orb-1"></div>
+<div class="glow-orb glow-orb-2"></div>
+
+<div class="container">
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">✦ STARKVERSE ✦</div>
+    <div class="nav-links">
+      <a href="#">Beranda</a>
+      <a href="#produk">Produk</a>
+      <a href="#preorder">Pre-Order</a>
+      <a href="#kontak">Hubungi Kami</a>
+    </div>
+    <a href="#kontak" class="btn-contact">Order Sekarang</a>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Solusi Digital Tanpa Batas</h1>
+    <p>Panel Pterodactyl · APK Holow Execution · Murbuild Private — harga transparan, layanan 24/7</p>
+  </div>
+
+  <!-- Bagian Produk -->
+  <div class="section-title" id="produk"><span>✨ Pilih Produk Unggulan ✨</span></div>
+  <div class="product-grid">
+
+    <!-- 1. PANEL PTERODACTYL -->
+    <div class="product-card">
+      <div class="product-title"> 🚀 Panel Pterodactyl</div>
+      <ul class="price-list">
+        <li><span>1 GB RAM</span><span class="price">Rp 1.000</span></li>
+        <li><span>2 GB RAM</span><span class="price">Rp 2.000</span></li>
+        <li><span>3 GB RAM</span><span class="price">Rp 3.000</span></li>
+        <li><span>4 GB RAM</span><span class="price">Rp 4.000</span></li>
+        <li><span>5 GB RAM</span><span class="price">Rp 5.000</span></li>
+        <li><span>6 GB RAM</span><span class="price">Rp 6.000</span></li>
+        <li><span>7 GB RAM</span><span class="price">Rp 7.000</span></li>
+        <li><span>8 GB RAM</span><span class="price">Rp 8.000</span></li>
+        <li><span>9 GB RAM</span><span class="price">Rp 9.000</span></li>
+      </ul>
+      <button class="btn-buy" data-product="Panel Pterodactyl">💎 Beli Sekarang</button>
+    </div>
+
+    <!-- 2. APK HOLOW EXECUTION -->
+    <div class="product-card">
+      <div class="product-title">⚡ APK Holow Execution</div>
+      <ul class="price-list">
+        <li><span>3 Hari</span><span class="price">Rp 7.000</span></li>
+        <li><span>7 Hari</span><span class="price">Rp 15.000</span></li>
+        <li><span>30 Hari</span><span class="price">Rp 30.000</span></li>
+        <li><span>Perma Basic</span><span class="price">Rp 45.000</span></li>
+        <li><span>Perma VIP</span><span class="price">Rp 55.000</span></li>
+        <li><span>Reseller</span><span class="price">Rp 80.000</span></li>
+        <li><span>Partner</span><span class="price">Rp 100.000</span></li>
+        <li><span>Tangan Kanan</span><span class="price">Rp 130.000</span></li>
+        <li><span>PT Pribadi</span><span class="price">Rp 160.000</span></li>
+        <li><span>Executive PT</span><span class="price">Rp 250.000</span></li>
+        <li><span>Elite PT</span><span class="price">Rp 300.000</span></li>
+        <li><span>Supreme PT</span><span class="price">Rp 400.000</span></li>
+        <li><span>CO PT</span><span class="price">Rp 500.000</span></li>
+        <li><span>CO Founder</span><span class="price">Rp 600.000</span></li>
+      </ul>
+      <button class="btn-buy" data-product="APK Holow Execution">⚙️ Beli Sekarang</button>
+    </div>
+
+    <!-- 3. MURBUILD APK PRIVATE -->
+    <div class="product-card">
+      <div class="product-title">📦 Murbuild APK Private</div>
+      <div style="background: #0b2840; border-radius: 24px; padding: 12px; margin: 10px 0;">
+        <p style="font-weight: bold; color:#facc15;">🎯 Harga: Rp 50.000 (Akses penuh seumur hidup)</p>
+      </div>
+      <ul class="benefit-list" style="margin-top: 8px;">
+        <li>✅ Get base base apk kece²</li>
+        <li>✅ Free function new (kalau ada)</li>
+        <li>✅ Get tutorial full cara build</li>
+        <li>✅ Get MT Manager Premium</li>
+        <li>✅ Get script auto order</li>
+        <li>✅ Jailbreak work</li>
+        <li>✅ Tutor recolor base</li>
+        <li>✅ Tutor rename, pasang/ganti func</li>
+        <li>✅ Bisa build di HP + free web build APK real</li>
+        <li>✅ Bot build, script tes func, free panel UNLI</li>
+        <li>✅ Di ajar sampai bisa, open murbuild APK</li>
+        <li>✅ APK real no HTML, dll malas yapping</li>
+      </ul>
+      <button class="btn-buy" data-product="Murbuild APK Private">📱 Beli Sekarang</button>
+    </div>
+  </div>
+
+  <!-- ========== PRE-ORDER MENU EKSKLUSIF ========== -->
+  <div class="preorder-section" id="preorder">
+    <div class="preorder-header">
+      <h2>✦ Pre-Order Khusus ✦</h2>
+      <p>Pesan produk yang belum tersedia / custom request / bundle eksklusif. Tim kami akan menghubungi Anda dalam 1x24 jam.</p>
+    </div>
+    <form id="preorderForm" class="preorder-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="poName" placeholder="contoh: Ahmad Rizki" required>
+        </div>
+        <div class="form-group">
+          <label>Nomor WhatsApp (aktif)</label>
+          <input type="tel" id="poWhatsapp" placeholder="6281234567890" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Pilih Produk (opsional custom)</label>
+          <select id="poProduct">
+            <option value="Panel Pterodactyl">Panel Pterodactyl (RAM custom)</option>
+            <option value="APK Holow Execution">APK Holow Execution (level apa saja)</option>
+            <option value="Murbuild APK Private">Murbuild APK Private</option>
+            <option value="Custom / Lainnya">Custom / Lainnya (tulis di catatan)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Jumlah / Spesifikasi</label>
+          <input type="text" id="poSpec" placeholder="misal: 4GB RAM / Perma VIP / custom request">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Catatan tambahan (opsional)</label>
+        <textarea id="poNote" rows="2" placeholder="Tulis detail pesanan atau pertanyaan..."></textarea>
+      </div>
+      <div style="text-align: center;">
+        <button type="submit" class="btn-preorder">🎯 Kirim Pre-Order via WhatsApp</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Kontak Admin (WhatsApp & Telegram) -->
+  <div class="section-title" id="kontak"><span>📞 Hubungi Admin Langsung</span></div>
+  <div class="contact-bar">
+    <a href="https://wa.me/6285795811072?text=Halo%20admin,%20saya%20tertarik%20dengan%20produk%20Anda" target="_blank" class="contact-btn">💬 WhatsApp</a>
+    <a href="https://t.me/loyatimjir" target="_blank" class="contact-btn">✈️ Telegram</a>
+  </div>
+
+  <footer>
+    <p>© 2026 HAamzy – All prices in IDR. Kepercayaan dan kualitas adalah prioritas kami.<br>
+    *Klik tombol produk akan membuka kontak admin untuk proses order. Pre-Order akan diproses dalam 1x24 jam.</p>
+  </footer>
+</div>
+
+<script>
+  // Fungsi untuk redirect ke WhatsApp (tombol Beli Sekarang)
+  const waNumber = "6285795811072";
+  const buttons = document.querySelectorAll('.btn-buy');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const productName = btn.getAttribute('data-product') || "Produk";
+      const message = `Halo admin, saya tertarik membeli *${productName}*. Mohon info lebih lanjut. Terima kasih.`;
+      const encodedMsg = encodeURIComponent(message);
+      window.open(`https://wa.me/${waNumber}?text=${encodedMsg}`, '_blank');
+    });
+  });
+
+  // Pre-Order Form handler
+  const preorderForm = document.getElementById('preorderForm');
+  preorderForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('poName').value.trim();
+    const wa = document.getElementById('poWhatsapp').value.trim();
+    const product = document.getElementById('poProduct').value;
+    const spec = document.getElementById('poSpec').value.trim();
+    const note = document.getElementById('poNote').value.trim();
+
+    if (!name || !wa) {
+      alert("Nama dan nomor WhatsApp wajib diisi!");
+      return;
+    }
+
+    // Validasi nomor WA (minimal 10 digit)
+    const waClean = wa.replace(/\D/g, '');
+    if (waClean.length < 10) {
+      alert("Nomor WhatsApp tidak valid (minimal 10 digit)");
+      return;
+    }
+
+    // Format pesan pre-order
+    let message = `*PRE-ORDER*%0A`;
+    message += `Nama: ${name}%0A`;
+    message += `No WA: ${wa}%0A`;
+    message += `Produk: ${product}%0A`;
+    if (spec) message += `Spesifikasi: ${spec}%0A`;
+    if (note) message += `Catatan: ${note}%0A`;
+    message += `%0A Mohon diproses, terima kasih.`;
+
+    window.open(`https://wa.me/${waNumber}?text=${message}`, '_blank');
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
